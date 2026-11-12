@@ -28,7 +28,7 @@ if( !$gContent->isValid() || !is_a( $gContent, '\Bitweaver\Wiki\BitPage' ) ) {
 	$gBitSystem->fatalError( KernelTools::tra( 'Page cannot be found' ), null, null, \Bitweaver\HttpStatusCodes::HTTP_GONE );
 }
 
-$displayHash = [ 'perm_name' => 'p_wiki_view_page' ];
+$displayHash = [ 'perm_name' => 'p_wiki_view' ];
 $gContent->invokeServices( 'content_display_function', $displayHash );
 
 // Let creator set permissions

@@ -61,8 +61,10 @@ $gBitInstaller->registerUserPermissions( WIKI_PKG_NAME, [
 	[ 'p_wiki_rename_page', 'Can rename pages', 'editors', WIKI_PKG_NAME ],
 	[ 'p_wiki_rollback', 'Can rollback pages', 'editors', WIKI_PKG_NAME ],
 	[ 'p_wiki_save_minor', 'Can save as minor edit', 'editor', WIKI_PKG_NAME ],
+	// p_wiki_view is the package's front-door permission, named like every other package's p_<package>_view (it replaces p_wiki_view_page, which the
+	// installer's Cleanup step removes once this one is added).
+	[ 'p_wiki_view', 'Can view wiki pages', 'basic', WIKI_PKG_NAME ],
 	[ 'p_wiki_view_history', 'Can view page history', 'basic', WIKI_PKG_NAME ],
-	[ 'p_wiki_view_page', 'Can view page/pages', 'basic', WIKI_PKG_NAME ],
 ] );
 
 // ### Default Preferences

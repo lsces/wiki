@@ -1,5 +1,5 @@
 {strip}
-{if $gBitUser->hasPermission('p_wiki_view_page')}
+{if $gBitUser->hasPermission('p_wiki_view')}
 {bitmodule title="$moduleTitle" name="search_box"}
 	{form ipackage=wiki ifile="list_pages.php"}
 		<div class="form-group">

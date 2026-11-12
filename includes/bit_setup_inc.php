@@ -23,7 +23,7 @@ $gBitSystem->registerPackage( $pRegisterHash );
 define( 'BITPAGE_CONTENT_TYPE_GUID', 'bitpage' );
 
 if( $gBitSystem->isPackageActive( 'wiki' )) {
-	if( $gBitUser->hasPermission( 'p_wiki_view_page' )) {
+	if( $gBitUser->hasPermission( 'p_wiki_view' )) {
 		$menuHash = [
 			'package_name'       => WIKI_PKG_NAME,
 			'index_url'          => WIKI_PKG_URL.'index.php',

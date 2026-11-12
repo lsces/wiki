@@ -19,7 +19,7 @@ global $gQueryUser, $module_rows, $module_params;
 
 extract( $moduleParams );
 
-if( $gBitUser->hasPermission( 'p_wiki_view_page' ) ) {
+if( $gBitUser->hasPermission( 'p_wiki_view' ) ) {
 	$modWiki = new BitPage();
 	$listHash = [
 		'max_records' => $module_rows,

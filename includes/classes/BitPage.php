@@ -43,7 +43,7 @@ class BitPage extends LibertyMime implements BitCacheable {
 		$this->mContentTypeGuid = BITPAGE_CONTENT_TYPE_GUID;
 
 		// Permission setup
-		$this->mViewContentPerm  = 'p_wiki_view_page';
+		$this->mViewContentPerm  = 'p_wiki_view';
 		$this->mCreateContentPerm = 'p_wiki_create_page';
 		$this->mUpdateContentPerm  = 'p_wiki_update_page';
 		$this->mAdminContentPerm = 'p_wiki_admin';

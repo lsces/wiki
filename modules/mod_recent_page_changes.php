@@ -17,7 +17,7 @@ global $gQueryUserId, $moduleParams;
  * required setup
  */
 
-if( $gBitUser->hasPermission( 'p_wiki_view_page' ) ) {
+if( $gBitUser->hasPermission( 'p_wiki_view' ) ) {
 	$wp = new BitPage();
 
 	$listHash = [
