@@ -19,7 +19,7 @@ global $gQueryUserId, $moduleParams;
 /**
  * required setup
  */
-if( $gBitUser->hasPermission( 'p_wiki_view_page' ) ) {
+if( $gBitUser->hasPermission( 'p_wiki_view' ) ) {
 	$cmt = new LibertyComment();
 	$listHash = [ 'max_records' => $moduleParams['module_rows'], 'user_id' => $gQueryUserId, 'content_type_guid' => BITPAGE_CONTENT_TYPE_GUID ];
 	$lastComments = $cmt->getList( $listHash );

@@ -22,7 +22,7 @@ $rss->title = $gBitSystem->getConfig( 'wiki_rss_title', $gBitSystem->getConfig( 
 $rss->description = $gBitSystem->getConfig( 'wiki_rss_description', $gBitSystem->getConfig( 'site_title' ).' - '.KernelTools::tra( 'RSS Feed' ) );
 
 // check permission to view wiki pages
-if( !$gBitUser->hasPermission( 'p_wiki_view_page' ) ) {
+if( !$gBitUser->hasPermission( 'p_wiki_view' ) ) {
 	require_once RSS_PKG_PATH."rss_error.php";
 } else {
 	// check if we want to use the cache file

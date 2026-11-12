@@ -18,7 +18,7 @@ use Bitweaver\Wiki\BitPage;
  global $moduleParams;
 $wp = new BitPage();
 
-if( $gBitUser->hasPermission( 'p_wiki_view_page' ) ) {
+if( $gBitUser->hasPermission( 'p_wiki_view' ) ) {
 	$listHash = [
 		'sort_mode'   => 'random',
 		'max_records' => $moduleParams['module_rows'],
