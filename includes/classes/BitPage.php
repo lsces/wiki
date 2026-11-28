@@ -133,7 +133,9 @@ class BitPage extends LibertyMime implements BitCacheable {
 		global $gBitSystem;
 		$ret = null;
 
-		if( $gBitSystem->isPackageActive( 'wiki' ) ) {
+		// Longer than the widest title/alias column (liberty_content.title C(160), liberty_aliases.alias_title C(190)) can never match, and Firebird throws on binding it
+		$nameLen = mb_strlen( $pPageName );
+		if( $nameLen <= 190 && $gBitSystem->isPackageActive( 'wiki' ) ) {
 			$columnExpression = $gBitSystem->mDb->getCaseLessColumn('lc.title');
 
 			$pageWhere = $pCaseSensitive ? 'lc.`title`' : $columnExpression;
@@ -143,7 +145,7 @@ class BitPage extends LibertyMime implements BitCacheable {
 					INNER JOIN `".BIT_DB_PREFIX."liberty_content` lc ON (lc.`content_id`=wp.`content_id`)
 					LEFT OUTER JOIN `".BIT_DB_PREFIX."liberty_content_data` lcds ON (lc.`content_id` = lcds.`content_id` AND lcds.`data_type`='summary')
 				WHERE $pageWhere = ?";
-			if( !$ret = $gBitSystem->mDb->getAll( $query, $bindVars ) ) {
+			if( ( $nameLen > 160 || !$ret = $gBitSystem->mDb->getAll( $query, $bindVars ) ) ) {
 				$query = "SELECT `page_id`, wp.`content_id`, lcds.`data` AS `summary`, lc.`last_modified`, lc.`title`, lal.`alias_title`
 					FROM `".BIT_DB_PREFIX."wiki_pages` wp
 						INNER JOIN `".BIT_DB_PREFIX."liberty_content` lc ON (lc.`content_id`=wp.`content_id`)
