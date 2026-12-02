@@ -49,7 +49,7 @@ if( $gContent->hasAdminPermission() ) {
 
 //Now process the pages
 preg_match_all("/-=([^=]+)=-/", $info["data"], $reqs);
-$slides = mb_split("-=[^=]+=-", $info["data"]);
+$slides = preg_split( "/-=[^=]+=-/", $info["data"] );
 
 if (count($slides) < 2) {
 	$slides = explode(defined('PAGE_SEP') ? PAGE_SEP : "...page...", $info["data"]);
