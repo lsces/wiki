@@ -260,9 +260,9 @@ function parse_output( &$obj, &$parts,$i ) {
 			case 'application/x-tikiwiki':
 				$aux["body"] = $obj->body;
 				$ccc=$obj->headers["content-type"];
-				$items = mb_split( ';',$ccc );
+				$items = explode( ';', $ccc );
 				foreach( $items as $item ) {
-					$portions = mb_split( '=',$item );
+					$portions = explode( '=', $item );
 					if( isset( $portions[0] ) &&isset( $portions[1] ) ) {
 						$aux[trim( $portions[0] )]=trim( $portions[1] );
 					}
