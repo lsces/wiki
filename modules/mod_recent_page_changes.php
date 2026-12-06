@@ -2,6 +2,8 @@
 use Bitweaver\Wiki\BitPage;
 
 /**
+ * Lists recently changed wiki pages, newest first. Needs the wiki view permission.
+ *
  * Copyright (c) 2004 bitweaver.org
  * Copyright (c) 2003 tikwiki.org
  * Copyright (c) 2002-2003, Luis Argerich, Garland Foster, Eduardo Polidor, et. al.

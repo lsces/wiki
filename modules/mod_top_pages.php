@@ -2,6 +2,9 @@
 use Bitweaver\Wiki\BitPage;
 
 /**
+ * Lists the most viewed wiki pages, by hits. The user_pages parameter limits it to the viewed
+ * user's pages.
+ *
  * Copyright (c) 2004 bitweaver.org
  * Copyright (c) 2003 tikwiki.org
  * Copyright (c) 2002-2003, Luis Argerich, Garland Foster, Eduardo Polidor, et. al.
