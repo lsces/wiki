@@ -1,6 +1,4 @@
 <?php
-use Bitweaver\Wiki\BitPage;
-
 /**
  * Lists random wiki pages. Needs the wiki view permission.
  *
@@ -13,6 +11,7 @@ use Bitweaver\Wiki\BitPage;
  * @package wiki
  * @subpackage modules
  */
+use Bitweaver\Wiki\BitPage;
 
 /**
  * Required files

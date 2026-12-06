@@ -1,6 +1,4 @@
 <?php
-use Bitweaver\Wiki\BitPage;
-
 /**
  * Lists the most viewed wiki pages, by hits. The user_pages parameter limits it to the viewed
  * user's pages.
@@ -14,6 +12,7 @@ use Bitweaver\Wiki\BitPage;
  * @package wiki
  * @subpackage modules
  */
+use Bitweaver\Wiki\BitPage;
 
 /**
  * required setup
