@@ -1,7 +1,6 @@
 # Wiki Package — Reference Manual
 
-How the package actually works today. For the history of *why* — decisions, bugs found, wrong
-turns — see `CLAUDE.md`'s dated session log instead; this file only tracks current behaviour.
+How the package actually works today. This file only tracks current behaviour.
 
 ## `BitPage::store()` — transaction safety
 
@@ -9,7 +8,7 @@ turns — see `CLAUDE.md`'s dated session log instead; this file only tracks cur
 `StartTrans()`/`try`/`CompleteTrans()`/`catch`/`RollbackTrans()` block — any exception escaping
 the save (e.g. from a nested `LibertyMime::store()`) rolls the transaction back explicitly
 rather than leaving it open. This is additionally backstopped by the kernel-level transaction
-shutdown safety net (see `kernel/MANUAL.md`/`CLAUDE.md`) for anything that reaches a fatal
+shutdown safety net (see `kernel/MANUAL.md`) for anything that reaches a fatal
 error rather than a catchable exception — the two are complementary, not redundant: the
 try/catch handles the common case cleanly with a real error message in `mErrors`, the kernel net
 catches whatever a request-ending fatal skips past.
