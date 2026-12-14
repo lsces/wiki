@@ -234,6 +234,12 @@ if( empty( $formInfo ) ) {
 $formInfo['original_title'] =( !empty( $gContent->mInfo['title'] ) ) ? $gContent->mInfo['title']  : "" ;
 
 $gBitSmarty->assign( 'pageInfo', $formInfo );
+
+// say when the title cannot be used in a ((...)) link
+$bitLinks = new \Bitweaver\Liberty\BitLinks();
+$linkTitle = (string)( $formInfo['title'] ?? $gContent->mInfo['title'] ?? '' );
+$gBitSmarty->assign( 'linkTitlePattern', $bitLinks->titlePatternJs() );
+$gBitSmarty->assign( 'linkTitleOk', $linkTitle === '' || $bitLinks->isLinkableTitle( $linkTitle ) );
 $gBitSmarty->assign( 'errors', $gContent->mErrors );
 
 if( $gBitSystem->isPackageActive( 'ckeditor' ) ) {

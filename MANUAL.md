@@ -2,6 +2,33 @@
 
 How the package actually works today. This file only tracks current behaviour.
 
+## Page names that `((...))` links can use
+
+`((Page Name))` and `((Page Name|link text))` only become links when the page name matches the
+**Wiki Link Format** setting (Administration → Wiki; default *English*). A page can be saved with
+any title, but a name outside the format is left on the page as typed text.
+
+| Format | First character | Middle | Last character |
+|---|---|---|---|
+| English | letter, digit, `_` | letters, digits, `_`, space, `.` `,` `:` `!` `-` `'`, bracketed parts | letter, digit, `_`, `.` `:` `!`, or a bracketed part |
+| Latin | as English, plus accented characters | | |
+| Complete | anything except `\|` `(` `)` | anything except `\|` | anything except `\|` `(` `)` |
+
+In English and Latin, brackets must be a matched pair and cannot be nested or start the name:
+`((Notes (V1)))` links, `((Half (open))` does not.
+
+In every format:
+
+- the name is at least two characters;
+- `#anchor` may follow the name (`((Page#section))`);
+- matching an existing page ignores case.
+
+With the default *English* format these are **not** allowed: `&`, `+`, `/`, `?`, `"`, accented
+letters, and a name ending in `,` `-` or `'`.
+
+To link to a page whose name does not fit, either rename it or use an ordinary link with the
+page's address. The page edit form warns when a title cannot be used in a `((...))` link.
+
 ## `BitPage::store()` — transaction safety
 
 `BitPage::store()` wraps its body (`storeInTrans()`, split out specifically so this works) in a

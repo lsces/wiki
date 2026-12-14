@@ -133,7 +133,7 @@
 						</select>
 						{formhelp note="Controls recognition of Wiki links using the two parenthesis Wiki link syntax <em>((page name))</em>.
 							<dl>
-								<dt>English</dt><dd>allows only letters, numbers, space, underscore, dash, period and semicolon. <em>Space, dash, period and semicolon not allowed as the first character.</em></dd>
+								<dt>English</dt><dd>allows letters, numbers, underscore, space, period, comma, colon, exclamation mark, dash, apostrophe and matched brackets. <em>The first character must be a letter, number or underscore.</em></dd>
 								<dt>Latin</dt><dd>adds accented characters such as äöüåñòôùçèêîâööúä.</dd>
 								<dt>Complete</dt><dd>allows any character at all but is not guaranteed to be bug-free or secure.</dd>
 							</dl>"}

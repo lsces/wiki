@@ -71,7 +71,8 @@
 							{formlabel label="$conDescr Title"}
 							{forminput}
 								{if $gBitUser->hasPermission( 'p_wiki_rename_page' ) || !$gContent->mInfo.page_id}
-									<input type="text" class="form-control" maxlength="200" name="title" id="title" value="{$gContent->mInfo.title|default:$pageInfo.title|escape}" />
+									<input type="text" class="form-control" maxlength="200" name="title" id="title" value="{$gContent->mInfo.title|default:$pageInfo.title|escape}" data-link-pattern="{$linkTitlePattern|escape}" oninput="document.getElementById('title-link-warning').hidden = this.value === '' || new RegExp(this.dataset.linkPattern).test(this.value);" />
+									<div id="title-link-warning" class="alert alert-warning"{if $linkTitleOk} hidden{/if}>{tr}This title cannot be used in a ((...)) link. Change it, or link to the page by its address.{/tr}</div>
 								{else}
 									{$page} {$gContent->mInfo.title|default:''|escape}
 								{/if}
