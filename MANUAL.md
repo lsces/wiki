@@ -10,7 +10,7 @@ any title, but a name outside the format is left on the page as typed text.
 
 | Format | First character | Middle | Last character |
 |---|---|---|---|
-| English | letter, digit, `_` | letters, digits, `_`, space, `.` `,` `:` `!` `-` `'`, bracketed parts | letter, digit, `_`, `.` `:` `!`, or a bracketed part |
+| English | letter, digit, `_` | letters, digits, `_`, space, `.` `,` `:` `!` `&` `-` `'`, bracketed parts | letter, digit, `_`, `.` `:` `!`, or a bracketed part |
 | Latin | as English, plus accented characters | | |
 | Complete | anything except `\|` `(` `)` | anything except `\|` | anything except `\|` `(` `)` |
 
@@ -23,8 +23,8 @@ In every format:
 - `#anchor` may follow the name (`((Page#section))`);
 - matching an existing page ignores case.
 
-With the default *English* format these are **not** allowed: `&`, `+`, `/`, `?`, `"`, accented
-letters, and a name ending in `,` `-` or `'`.
+With the default *English* format these are **not** allowed: `+`, `/`, `?`, `"`, accented
+letters, and a name ending in `,` `&` `-` or `'`.
 
 To link to a page whose name does not fit, either rename it or use an ordinary link with the
 page's address. The page edit form warns when a title cannot be used in a `((...))` link.

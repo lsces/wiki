@@ -545,7 +545,7 @@ class BitPage extends LibertyMime implements BitCacheable {
 				$rewrite_tag = $gBitSystem->isFeatureActive( 'pretty_urls_extended' ) ? 'view/':'';
 				// the title goes into an href: encode what would end the attribute or cut the address
 				$prettyPageName = strtr( $pParamHash['title'], [
-					' ' => '+', '%' => '%25', '"' => '%22', '<' => '%3C', '>' => '%3E', '#' => '%23', '?' => '%3F',
+					' ' => '+', '%' => '%25', '&' => '%26', '"' => '%22', '<' => '%3C', '>' => '%3E', '#' => '%23', '?' => '%3F',
 				] );
 				$ret = WIKI_PKG_URL.$rewrite_tag.$prettyPageName;
 			} else {
